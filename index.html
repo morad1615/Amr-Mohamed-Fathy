@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+}
+
+/* ================= LOADER ================= */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#0f0f0f;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+color:#00ffcc;
+font-size:20px;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover,
+nav a.active{
+color:#00ffcc;
+border-bottom:2px solid #00ffcc;
+}
+
+/* ================= SECTIONS ANIMATION ================= */
+section{
+padding:80px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:0.8s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ================= ABOUT ================= */
+.about{
+height:100vh;
+background:url('back.jpeg') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+}
+
+.container{
+position:relative;
+display:flex;
+align-items:center;
+gap:40px;
+max-width:1100px;
+padding:20px;
+}
+
+.profile img{
+width:220px;
+height:220px;
+border-radius:50%;
+border:4px solid #00ffcc;
+object-fit:cover;
+}
+
+.info h1{
+font-size:40px;
+color:#00ffcc;
+}
+
+.info h3{
+font-size:22px;
+margin:10px 0;
+}
+
+.info p{
+max-width:500px;
+line-height:1.6;
+color:#ccc;
+margin-bottom:15px;
+}
+
+.skills span{
+display:inline-block;
+background:rgba(255,255,255,0.05);
+border:1px solid #00ffcc;
+padding:6px 12px;
+margin:5px;
+border-radius:20px;
+font-size:14px;
+}
+
+.social img{
+width:35px;
+height:35px;
+margin-right:8px;
+transition:0.3s;
+}
+
+.social img:hover{
+transform:scale(1.2);
+}
+
+/* ================= CERTIFICATES (HOVER STYLE) ================= */
+.certificates{
+text-align:center;
+}
+
+.certificates h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+}
+
+.cert-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.certificates .card{
+position:relative;
+overflow:hidden;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(0,255,204,0.3);
+transition:0.4s;
+}
+
+.certificates .card img{
+width:100%;
+height:160px;
+object-fit:cover;
+display:block;
+transition:0.4s;
+}
+
+.certificates .card:hover img{
+transform:scale(1.1);
+}
+
+.certificates .overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:0.4s;
+padding:10px;
+text-align:center;
+}
+
+.certificates .card:hover .overlay{
+opacity:1;
+}
+
+.certificates .overlay p{
+color:#00ffcc;
+font-size:13px;
+line-height:1.4;
+}
+
+/* ================= PROJECTS ================= */
+.projects{
+text-align:center;
+}
+
+.projects h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+}
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.project-card{
+position:relative;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+border:1px solid rgba(0,255,204,0.3);
+transition:0.4s;
+}
+
+.project-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.project-card:hover img{
+transform:scale(1.1);
+}
+
+.layer{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:0.4s;
+padding:10px;
+text-align:center;
+}
+
+.project-card:hover .layer{
+opacity:1;
+}
+
+.layer h3{
+color:#00ffcc;
+margin-bottom:10px;
+font-size:18px;
+}
+
+.layer p{
+font-size:13px;
+color:#ccc;
+}
+/* ================= VISITS ================= */
+.visits{
+text-align:center;
+}
+
+.visits h2{
+font-size:40px;
+margin-bottom:40px;
+color:#00ffcc;
+text-align:center;
+text-transform:capitalize;
+}
+
+/* reuse same grid/card styles */
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+.container{
+flex-direction:column;
+text-align:center;
+}
+
+.info h1{
+font-size:30px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">Loading Portfolio...</div>
+
+<!-- NAVBAR -->
+<nav>
+<a href="#about">About</a>
+<a href="#cert">Certificates</a>
+<a href="#projects">Projects</a>
+<a href="#visits">Visits</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="profile">
+<img src="my.jpeg">
+</div>
+
+<div class="info">
+
+<h1>Amr Mohamed Fathy</h1>
+
+<h3>Renewable Energy | Wind Power Engineer</h3>
+
+<p>
+Third-year Renewable Energy Engineering student at Delta Technological University, specializing in Wind Power.
+Passionate about sustainable energy systems, engineering design, and modern technologies.
+</p>
+
+<div class="skills">
+<span>HTML</span>
+<span>SolidWorks</span>
+<span>Marketing</span>
+<span>Microsoft Office</span>
+<span>Unreal Engine</span>
+<span>Web Design</span>
+</div>
+
+<div class="social">
+<a href="https://www.facebook.com/share/18uHygGUoN/"><img src="f.jpeg"></a>
+<a href="https://wa.me/+201272707020"><img src="w.jpeg"></a>
+<a href="https://www.linkedin.com/in/amr-mohamed-amra-423448352?utm_source=share_via&utm_content=profile&utm_medium=member_android"><img src="l.jpeg"></a>
+<a href="https://www.instagram.com/amer.mohamed352?igsh=YWhub3RoZXU5NThl"><img src="i.jpeg"></a>
+<a href="mailto:amr302964@gmail.com"><img src="g.jpeg"></a>
+  
+
+  
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section id="cert" class="certificates">
+
+<h2>Certificates</h2>
+
+<div class="projects-grid">
+
+<div class="project-card"><img src="1.jpeg"><div class="layer"><h3>Creativa Menoufia Training</h3><p>This Is A Certificate For Completing A Training Course And Developing A Final Project For A Potential Startup From Creativa Menoufia.</p></div></div>
+
+<div class="project-card"><img src="2.jpeg"><div class="layer"><h3>JET Solar Academy Internship</h3><p>This Is A Certificate Of Attendance For An Internship Program On Solar Systems, From Manufacturing To Design And Installation, From JET Solar Academy.</p></div></div>
+
+<div class="project-card"><img src="3.jpeg"><div class="layer"><h3>"Business Growth"</h3><p>A certificate of completion for a 25-hour Entrepreneurship Training Program conducted by the University Center for Career Development (UCCD) at Delta Technological University.</p></div></div>
+
+<div class="project-card"><img src="4.jpeg"><div class="layer"><h3>"Green Energy"</h3><p>A certificate of attendance from Ventus Academy for participating in the "Wind Tech Master Class."
+</p></div></div>
+
+<div class="project-card"><img src="5.jpeg"><div class="layer"><h3>"Automation Mastery"</h3><p>An official certificate of attendance from MEGAverse (ISO Certified) for completing a specialized workshop in "Introduction to PLC Systems".</p></div></div>
+
+<div class="project-card"><img src="6.jpeg"><div class="layer"><h3>"Industrial Intelligence"</h3><p>This Is A Certificate Of Completion For A Training Program On PLC Systems And Industrial Applications From LUCID.</p></div></div>
+
+<div class="project-card"><img src="7.jpeg"><div class="layer"><h3>"Visual Impact"</h3><p>A certificate of achievement from the M3aarf Platform, in cooperation with Learn With Dr. Abdelrahman. This certification confirms the successful completion of the "Professional PowerPoint".</p></div></div>
+
+<div class="project-card"><img src="8.jpeg"><div class="layer"><h3>"Creative Foundations"</h3><p>A certificate of achievement from the M3aarf Platform for completing the course "Learn PowerPoint from scratch."</p></div></div>
+
+<div class="project-card"><img src="9.jpeg"><div class="layer"><h3>"Social Impact"</h3><p>A certificate for attending "The Hidden Language of Oil" webinar by Engineering Tracks. This session explored the technicalities of oil analysis and condition monitoring</p></div></div>
+
+<div class="project-card"><img src="10.jpeg"><div class="layer"><h3>"Smart Leadership"</h3><p>A certificate of participation for attending an intensive webinar on "Modern Project Management & AI Application" hosted by Lrnrs Academy.</p></div></div>
+
+<div class="project-card"><img src="11.jpeg"><div class="layer"><h3>"Financial Excellence"</h3><p>A certificate of attendance for the "FMAA Orientation" webinar, organized by Financing Tracks. This session provided a comprehensive introduction to the Financial & Managerial Accounting Associate framework</p></div></div>
+
+<div class="project-card"><img src="12.jpeg"><div class="layer"><h3>"Logic Foundation"</h3><p>A certificate for completing a C++ and Java Training Crash Course for Beginners on Udemy.
+</p></div></div>
+
+<div class="project-card"><img src="13.jpeg"><div class="layer"><h3>"AI Productivity"</h3><p>A training completion certificate from Google's "Maharat" program, in collaboration with Injaz Egypt and the Ministry of Youth and Sports..</p></div></div>
+
+<div class="project-card"><img src="14.jpeg"><div class="layer"><h3>"Innovation Safeguard"</h3><p>A certificate of completion from the Egypt Entrepreneurship & Innovation Center (EEIC), in collaboration with the National Institute for Governance & Sustainable Development.</p></div></div>
+
+<div class="project-card"><img src="15.jpeg"><div class="layer"><h3>Communication Skills Webinar</h3><p>This Is A Certificate Of Attendance For A Webinar About Developing And Unlocking Communication Skills From Engineering Tracks.</p></div></div>
+
+<div class="project-card"><img src="16.jpeg"><div class="layer"><h3>"Industrial Expertise"</h3><p>A certificate of attendance for the webinar "The Hidden Language of Oil: Your Path to MLA Certification," organized by Engineering Tracks..</p></div></div>
+
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+
+<h2>Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card"><img src="17.jpeg"><div class="layer"><h3>"Sustainable Mobility"</h3><p>A 3D engineering model designed in SolidWorks, showcasing an innovative Solar-Powered EV Charging Station.</p></div></div>
+<div class="project-card"><img src="18.jpeg"><div class="layer"><h3>"Control Design"</h3><p> A detailed 3D CAD model of an Industrial Inverter (VFD), designed in SolidWorks</p></div></div>
+<div class="project-card"><img src="19.jpeg"><div class="layer"><h3>"Autonomous Energy"</h3><p>A sophisticated 3D engineering model designed in SolidWorks, featuring a Solar-Powered Electric Motorcycle integrated with a mobile charging unit</p></div></div>
+<div class="project-card"><img src="20.jpeg"><div class="layer"><h3>"Eco Innovation"</h3><p>A comprehensive SolidWorks assembly showcasing a Solar-Powered Electric Scooter System.</p></div></div>
+<div class="project-card"><img src="21.jpeg"><div class="layer"><h3>"Circuit Logic"</h3><p>A circuit schematic designed and simulated using Proteus 8 Professional. The design features a power electronics system utilizing MOSFETs (IRF540N) and Relay Modules for switching and control.</p></div></div>
+<div class="project-card"><img src="22.jpeg"><div class="layer"><h3>"Logic Command"</h3><p>A technical visualization of a PLC Programming environment (ISPSoft) used for controlling an industrial motor system.</p></div></div>
+<div class="project-card"><img src="23.jpeg"><div class="layer"><h3>"System Integration"</h3><p>A high-quality photo showing the hardware assembly and wiring of an Industrial Control Panel. </p></div></div>
+<div class="project-card"><img src="24.jpeg"><div class="layer"><h3>"Engineering Blueprint"</h3><p>A professional Technical Drawing generated in SolidWorks, providing a multi-view projection (top, side, and front) of the Electric Scooter project.</p></div></div>
+<div class="project-card"><img src="25.jpeg"><div class="layer"><h3>"Structural Integrity"</h3><p>A Finite Element Analysis (FEA) performed in SolidWorks Simulation on a wind turbine blade. The study analyzes the Displacement and Deformation of the blade under specific wind loads, ensuring the structural integrity and material endurance.</p></div></div>
+<div class="project-card"><img src="26.jpeg"><div class="layer"><h3>"Resource Mapping"</h3><p>A Wind Rose diagram included in a technical wind power report. This polar plot visualizes the distribution of wind speed and direction at a specific location over a period of time.</p></div></div>
+
+</div>
+
+</section>
+
+<!-- VISITS -->
+<section id="visits" class="visits">
+
+<h2>Visits</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+<img src="v1.jpeg">
+<div class="layer">
+<h3>"Future Leaders"</h3>
+<p>A group commemorative photo featuring university students proudly holding their Entrepreneurship Certificates from the University Center for Career Development (UCCD).</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v2.jpeg">
+<div class="layer">
+<h3>"Global Networking"</h3>
+<p>A group photo during a field visit to Egypt Energy 2024</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v3.jpeg">
+<div class="layer">
+<h3>"Technical Milestone"</h3>
+<p>A group photo following the successful Project Defense and Discussion in the engineering laboratory.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v4.jpeg">
+<div class="layer">
+<h3>"Market Leaders"</h3>
+<p>A commemorative group photo at the Creativa Innovation Hub in Monufia, marking the completion of an intensive Entrepreneurship Training Program.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="v5.jpeg">
+<div class="layer">
+<h3>"Leadership Excellence"</h3>
+<p>A prestigious moment during the Hult Prize award ceremony at Delta Technological University.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- JS -->
+<script>
+
+window.onload = function(){
+document.getElementById("loader").style.display = "none";
+};
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+sections.forEach(sec => {
+if(scrollY > sec.offsetTop - 400){
+sec.classList.add("show");
+}
+});
+});
+
+const links = document.querySelectorAll("nav a");
+
+window.addEventListener("scroll", () => {
+let current = "";
+
+sections.forEach(sec => {
+if(scrollY >= sec.offsetTop - 200){
+current = sec.id;
+}
+});
+
+links.forEach(link => {
+link.classList.remove("active");
+if(link.getAttribute("href") === "#" + current){
+link.classList.add("active");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
